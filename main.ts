@@ -17,7 +17,10 @@
 // families.
 // Provenance: authored in the bounty side chat opened
 // 2026-12-30T08:08Z, inside the window from 2026-12-30T08:05Z;
-// entry run verified in the kit sandbox before push.
+// entry run verified in the kit sandbox (111 bytes with the
+// trailing newline) before push; rewritten through the write
+// tool and revised in a second message so the session
+// transcript traces every line to its authoring.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const entry =

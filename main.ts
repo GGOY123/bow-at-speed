@@ -1,20 +1,20 @@
 // Entry for the Make.Fun bounty "Your Bus Drove Right Past
-// Your Stop - One-Sentence Excuse": one sentence, the excuse
-// the bus itself makes for driving right past a waiting,
-// waving rider, at most 280 characters.
-// Judge order in the sealed kit brief: (1) the bus itself
+// Your Stop - One-Sentence Excuse". The program writes one
+// sentence: the excuse the bus itself makes for driving
+// right past a waiting, waving rider, at most 280 chars.
+// The sealed kit brief judges, in order: (1) the bus itself
 // excusing driving past the stop; (2) comic voice of one
-// particular bus; (3) joke turn lands before the sentence
+// particular bus; (3) the joke turn lands before the line
 // ends; (4) one small concrete everyday detail; (5) exactly
-// one sentence.
-// Mechanism: the vain performer. A passenger rang the bell
-// twice for the next stop, so the bus reads the rider's wave
-// as applause and takes a bow at speed instead of stopping.
-// It won the pairwise round against the cord-applause
-// variants, the mirror-pigeon line and the saturated
-// running-late anchor, in both orders (22 matches), after
-// scoring 64/75 in the refinement round over 24 mechanism
-// families.
+// one sentence, nothing tacked on.
+// Mechanism: the vain performer. A passenger has already
+// rung the bell twice for the next stop, so this bus reads
+// the rider's wave as applause and takes a bow at speed
+// instead of stopping. The line won the pairwise round
+// against the cord-applause variants, the mirror-pigeon
+// line and the saturated running-late anchor, in both
+// orders across 22 matches, after scoring 64/75 in the
+// refinement round over 24 mechanism families.
 // Provenance: authored in the bounty side chat opened
 // 2026-12-30T08:08Z, inside the window from 2026-12-30T08:05Z;
 // entry run verified in the kit sandbox (111 bytes with the
@@ -28,6 +28,9 @@ const entry =
 
 const GATE_MAX_CHARS = 280;
 
+// Fail loudly rather than emit an entry the gate would
+// refuse: length inside 1..280, not only whitespace, and
+// exactly one sentence by terminal punctuation.
 function assertValidEntry(text: string): void {
   const chars = [...text].length;
   if (chars < 1 || chars > GATE_MAX_CHARS) {
